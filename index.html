@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TERMINAL // SYSTEM ACCESS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- CRT SCANLINE OVERLAY -->
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <!-- BOOT SEQUENCE SCREEN -->
+  <div id="boot-screen" class="boot-screen">
+    <div class="boot-text" id="boot-text"></div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div id="main-content" class="main-content hidden">
+
+    <!-- ═══════════════ NAV BAR ═══════════════ -->
+    <nav class="nav">
+      <div class="nav__prompt">
+        <span class="nav__user">visitor</span><span class="nav__at">@</span><span class="nav__host">system</span><span class="nav__colon">:</span><span class="nav__path">~</span><span class="nav__dollar">$</span>
+        <span class="nav__cmd">navigate</span>
+      </div>
+      <div class="nav__links">
+        <a href="#about" class="nav__link">--about</a>
+        <a href="#services" class="nav__link">--services</a>
+        <a href="#projects" class="nav__link">--projects</a>
+        <a href="#contact" class="nav__link">--contact</a>
+      </div>
+      <div class="nav__mobile-toggle" id="nav-toggle" role="button" tabindex="0" aria-label="Toggle navigation">
+        <span>[MENU]</span>
+      </div>
+    </nav>
+
+    <!-- ═══════════════ HERO ═══════════════ -->
+    <section class="hero" id="hero">
+      <div class="hero__ascii" aria-hidden="true">
+<pre>
+ ████████╗███████╗██████╗ ███╗   ███╗██╗███╗   ██╗ █████╗ ██╗     
+ ╚══██╔══╝██╔════╝██╔══██╗████╗ ████║██║████╗  ██║██╔══██╗██║     
+    ██║   █████╗  ██████╔╝██╔████╔██║██║██╔██╗ ██║███████║██║     
+    ██║   ██╔══╝  ██╔══██╗██║╚██╔╝██║██║██║╚██╗██║██╔══██║██║     
+    ██║   ███████╗██║  ██║██║ ╚═╝ ██║██║██║ ╚████║██║  ██║███████╗
+    ╚═╝   ╚══════╝╚═╝  ╚═╝╚═╝     ╚═╝╚═╝╚═╝  ╚═══╝╚═╝  ╚═╝╚══════╝
+</pre>
+      </div>
+      <div class="hero__content">
+        <h1 class="hero__title">
+          <span class="hero__prompt">&gt;</span>
+          <span class="hero__typed" id="hero-typed"></span><span class="cursor" aria-hidden="true">█</span>
+        </h1>
+        <p class="hero__sub">
+          <span class="tag tag--ok">[OK]</span> Full-stack developer &amp; systems architect.<br>
+          <span class="tag tag--ok">[OK]</span> Building high-performance digital infrastructure.<br>
+          <span class="tag tag--warn">[!!]</span> Currently accepting new connections.
+        </p>
+        <div class="hero__actions">
+          <a href="#projects" class="btn btn--primary">[ VIEW_PROJECTS ]</a>
+          <a href="#contact" class="btn btn--secondary">[ INITIATE_CONTACT ]</a>
+        </div>
+      </div>
+      <div class="hero__separator" aria-hidden="true">════════════════════════════════════════════════════════════════════════</div>
+    </section>
+
+    <!-- ═══════════════ ABOUT ═══════════════ -->
+    <section class="pane" id="about">
+      <div class="pane__header">
+        <span>┌──── ABOUT.SYS ────────────────────────────────────────────┐</span>
+      </div>
+      <div class="pane__body">
+        <div class="about__grid">
+          <div class="about__text">
+            <p class="about__prompt"><span class="prompt-char">$</span> cat /usr/local/about.md</p>
+            <p>
+              I am a developer who lives in the terminal. I build systems that are
+              fast, reliable, and brutally efficient. No bloated frameworks. No
+              unnecessary abstractions. Just clean code that ships.
+            </p>
+            <p>
+              With 8+ years of experience engineering backend systems, APIs, and
+              cloud infrastructure, I bring the precision of a sysadmin and the
+              creativity of a frontend craftsman. Every project is treated like
+              production-grade systems architecture.
+            </p>
+            <p class="about__prompt"><span class="prompt-char">$</span> uptime</p>
+            <p>System has been operational since 2018. Current status: <span class="tag tag--ok">[ACTIVE]</span></p>
+          </div>
+          <div class="about__stats">
+            <div class="stat-block">
+              <span class="stat-block__label">// SYSTEM INFO</span>
+              <div class="stat-row"><span class="stat-key">OS</span><span class="stat-val">Developer/Linux</span></div>
+              <div class="stat-row"><span class="stat-key">KERNEL</span><span class="stat-val">creative-6.4.2</span></div>
+              <div class="stat-row"><span class="stat-key">UPTIME</span><span class="stat-val">8 years</span></div>
+              <div class="stat-row"><span class="stat-key">SHELL</span><span class="stat-val">zsh 5.9</span></div>
+              <div class="stat-row"><span class="stat-key">PROJECTS</span><span class="stat-val">50+</span></div>
+              <div class="stat-row"><span class="stat-key">COFFEE</span><span class="stat-val">∞ cups</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pane__footer">
+        <span>└────────────────────────────────────────────────────────────┘</span>
+      </div>
+    </section>
+
+    <!-- ═══════════════ SERVICES ═══════════════ -->
+    <section class="pane" id="services">
+      <div class="pane__header">
+        <span>┌──── SERVICES.CONF ─────────────────────────────────────────┐</span>
+      </div>
+      <div class="pane__body">
+        <p class="about__prompt"><span class="prompt-char">$</span> systemctl list-units --type=service --state=active</p>
+        <div class="services__grid">
+
+          <div class="service-card">
+            <div class="service-card__header">[01] FRONTEND_ENGINE</div>
+            <div class="service-card__desc">
+              High-performance user interfaces built with modern
+              JavaScript, React, and pixel-perfect CSS. Responsive,
+              accessible, and blindingly fast.
+            </div>
+            <div class="progress-bar">
+              <span class="progress-bar__label">proficiency</span>
+              <span class="progress-bar__track">[██████████████████░░] 90%</span>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-card__header">[02] BACKEND_CORE</div>
+            <div class="service-card__desc">
+              Robust server-side architectures using Node.js, Python,
+              and Go. RESTful APIs, GraphQL endpoints, microservices
+              that scale without breaking a sweat.
+            </div>
+            <div class="progress-bar">
+              <span class="progress-bar__label">proficiency</span>
+              <span class="progress-bar__track">[████████████████████] 100%</span>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-card__header">[03] CLOUD_OPS</div>
+            <div class="service-card__desc">
+              Infrastructure as code. AWS, GCP, Docker, Kubernetes.
+              CI/CD pipelines that deploy to production with zero
+              downtime. Your servers, my command line.
+            </div>
+            <div class="progress-bar">
+              <span class="progress-bar__label">proficiency</span>
+              <span class="progress-bar__track">[████████████████░░░░] 80%</span>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-card__header">[04] DATABASE_ARCH</div>
+            <div class="service-card__desc">
+              SQL and NoSQL mastery. PostgreSQL, MongoDB, Redis.
+              Schema design, query optimization, and migrations
+              that don't lose your data.
+            </div>
+            <div class="progress-bar">
+              <span class="progress-bar__label">proficiency</span>
+              <span class="progress-bar__track">[█████████████████░░░] 85%</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="pane__footer">
+        <span>└────────────────────────────────────────────────────────────┘</span>
+      </div>
+    </section>
+
+    <!-- ═══════════════ PROJECTS ═══════════════ -->
+    <section class="pane" id="projects">
+      <div class="pane__header">
+        <span>┌──── PROJECTS.LOG ──────────────────────────────────────────┐</span>
+      </div>
+      <div class="pane__body">
+        <p class="about__prompt"><span class="prompt-char">$</span> ls -la ~/projects/</p>
+        <div class="projects__grid">
+
+          <div class="project-card">
+            <div class="project-card__titlebar">
+              <span class="project-card__dots" aria-hidden="true">■ ■ ■</span>
+              <span class="project-card__name">NEXUS_API</span>
+            </div>
+            <div class="project-card__body">
+              <p class="project-card__desc">High-throughput REST API gateway handling 10K+ req/sec with intelligent rate limiting and caching layers.</p>
+              <div class="project-card__meta">
+                <span class="tag tag--ok">[DEPLOYED]</span>
+                <span class="project-card__tech">node.js // redis // docker</span>
+              </div>
+            </div>
+            <div class="project-card__actions">
+              <a href="#" class="btn btn--small">[ SOURCE ]</a>
+              <a href="#" class="btn btn--small">[ DEMO ]</a>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-card__titlebar">
+              <span class="project-card__dots" aria-hidden="true">■ ■ ■</span>
+              <span class="project-card__name">PHANTOM_CMS</span>
+            </div>
+            <div class="project-card__body">
+              <p class="project-card__desc">Headless content management system with real-time collaboration, version control, and markdown-first editing.</p>
+              <div class="project-card__meta">
+                <span class="tag tag--ok">[DEPLOYED]</span>
+                <span class="project-card__tech">python // postgresql // react</span>
+              </div>
+            </div>
+            <div class="project-card__actions">
+              <a href="#" class="btn btn--small">[ SOURCE ]</a>
+              <a href="#" class="btn btn--small">[ DEMO ]</a>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-card__titlebar">
+              <span class="project-card__dots" aria-hidden="true">■ ■ ■</span>
+              <span class="project-card__name">VAULTGUARD</span>
+            </div>
+            <div class="project-card__body">
+              <p class="project-card__desc">Zero-knowledge encrypted secrets manager with CLI-first interface, team sharing, and audit logging.</p>
+              <div class="project-card__meta">
+                <span class="tag tag--warn">[BETA]</span>
+                <span class="project-card__tech">go // sqlite // tui</span>
+              </div>
+            </div>
+            <div class="project-card__actions">
+              <a href="#" class="btn btn--small">[ SOURCE ]</a>
+              <a href="#" class="btn btn--small">[ DEMO ]</a>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-card__titlebar">
+              <span class="project-card__dots" aria-hidden="true">■ ■ ■</span>
+              <span class="project-card__name">GRIDWATCH</span>
+            </div>
+            <div class="project-card__body">
+              <p class="project-card__desc">Real-time infrastructure monitoring dashboard with anomaly detection, alerting pipelines, and historical analysis.</p>
+              <div class="project-card__meta">
+                <span class="tag tag--ok">[DEPLOYED]</span>
+                <span class="project-card__tech">typescript // grafana // k8s</span>
+              </div>
+            </div>
+            <div class="project-card__actions">
+              <a href="#" class="btn btn--small">[ SOURCE ]</a>
+              <a href="#" class="btn btn--small">[ DEMO ]</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="pane__footer">
+        <span>└────────────────────────────────────────────────────────────┘</span>
+      </div>
+    </section>
+
+    <!-- ═══════════════ CONTACT ═══════════════ -->
+    <section class="pane" id="contact">
+      <div class="pane__header">
+        <span>┌──── CONTACT.SH ────────────────────────────────────────────┐</span>
+      </div>
+      <div class="pane__body">
+        <p class="about__prompt"><span class="prompt-char">$</span> ./send_message.sh --interactive</p>
+        <p class="contact__intro">Establish a new connection. All fields required.</p>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="form-field">
+            <label for="name" class="form-field__label">visitor@system:~$ echo $NAME</label>
+            <div class="form-field__input-wrap">
+              <span class="form-field__prompt" aria-hidden="true">&gt;</span>
+              <input type="text" id="name" name="name" class="form-field__input" placeholder="John_Connor" required autocomplete="name">
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="email" class="form-field__label">visitor@system:~$ echo $EMAIL</label>
+            <div class="form-field__input-wrap">
+              <span class="form-field__prompt" aria-hidden="true">&gt;</span>
+              <input type="email" id="email" name="email" class="form-field__input" placeholder="connor@skynet.io" required autocomplete="email">
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="message" class="form-field__label">visitor@system:~$ cat &lt;&lt;EOF</label>
+            <div class="form-field__input-wrap">
+              <span class="form-field__prompt" aria-hidden="true">&gt;</span>
+              <textarea id="message" name="message" class="form-field__input form-field__textarea" placeholder="Enter your transmission..." rows="5" required></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary btn--submit">[ TRANSMIT_MESSAGE ]</button>
+            <button type="reset" class="btn btn--secondary">[ CLEAR ]</button>
+          </div>
+
+          <div class="form-output" id="form-output" aria-live="polite"></div>
+        </form>
+      </div>
+      <div class="pane__footer">
+        <span>└────────────────────────────────────────────────────────────┘</span>
+      </div>
+    </section>
+
+    <!-- ═══════════════ FOOTER ═══════════════ -->
+    <footer class="footer">
+      <div class="footer__separator" aria-hidden="true">════════════════════════════════════════════════════════════════════════</div>
+      <div class="footer__grid">
+        <div class="footer__col">
+          <span class="footer__heading">// SYSTEM</span>
+          <p>TERMINAL v2.0.26</p>
+          <p>PID: 31337</p>
+          <p>STATUS: <span class="tag tag--ok">[RUNNING]</span></p>
+        </div>
+        <div class="footer__col">
+          <span class="footer__heading">// LINKS</span>
+          <a href="#" class="footer__link">github://profile</a>
+          <a href="#" class="footer__link">linkedin://connect</a>
+          <a href="#" class="footer__link">twitter://follow</a>
+        </div>
+        <div class="footer__col">
+          <span class="footer__heading">// UPTIME</span>
+          <p id="uptime-counter">00:00:00:00</p>
+          <p>Session active since load</p>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; 2026 TERMINAL_SYS. All rights reserved. No warranty expressed or implied.</p>
+        <p class="footer__exit">visitor@system:~$ exit<span class="cursor" aria-hidden="true">█</span></p>
+      </div>
+    </footer>
+
+  </div><!-- /main-content -->
+
+  <script src="js/main.js"></script>
+</body>
+</html>
